@@ -1,0 +1,147 @@
+:root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1d2433;
+    --muted: #6b7488;
+    --accent: #3b5bdb;
+    --accent-dark: #2f49b3;
+    --border: #dde2ee;
+    --ok: #2b8a3e;
+    --ok-bg: #e6f6ea;
+    --error: #c92a2a;
+    --error-bg: #fdecec;
+    --header: #1d2433;
+}
+
+body.theme-dark {
+    --bg: #12151d;
+    --card: #1c2130;
+    --text: #e8ebf4;
+    --muted: #98a1b8;
+    --accent: #748ffc;
+    --accent-dark: #5c7cfa;
+    --border: #2d3448;
+    --ok: #69db7c;
+    --ok-bg: #16301f;
+    --error: #ff8787;
+    --error-bg: #3a1c1c;
+    --header: #0b0d13;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.site-header {
+    background: var(--header);
+    color: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 2rem;
+    gap: 1rem;
+}
+
+.site-header a { color: #fff; text-decoration: none; }
+.site-header nav { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+.site-header nav a:hover { text-decoration: underline; }
+.brand { font-size: 1.3rem; font-weight: 700; }
+
+.container { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+h1 { margin-top: 0.5rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.card h2 { margin: 0 0 0.2rem; font-size: 1.1rem; }
+.card .brand-name { color: var(--muted); font-size: 0.85rem; margin: 0; }
+.price { font-size: 1.3rem; font-weight: 700; margin: 0.6rem 0 0.2rem; }
+.stock { font-size: 0.85rem; color: var(--muted); }
+.stock.out { color: var(--error); font-weight: 600; }
+
+.toolbar {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    color: var(--muted);
+}
+
+.toolbar a {
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.15rem 0.8rem;
+    background: var(--card);
+}
+
+button, .button {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover, .button:hover { background: var(--accent-dark); }
+button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+button:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
+
+.link-button { background: none; padding: 0; color: #fff; font-size: 1rem; }
+.link-button:hover { background: none; text-decoration: underline; }
+form.inline { display: inline; margin: 0; }
+
+label { display: block; margin: 0.8rem 0 0.2rem; font-weight: 600; }
+
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], select {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.card form .row { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.6rem; }
+.card form .row input[type="number"] { width: 70px; }
+
+.form-card { max-width: 420px; }
+.form-card button { margin-top: 1.2rem; width: 100%; }
+
+.flash { padding: 0.7rem 1rem; border-radius: 8px; border: 1px solid; margin: 0 0 1rem; }
+.flash-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.flash-error { background: var(--error-bg); color: var(--error); border-color: var(--error); }
+
+ul.errors { background: var(--error-bg); color: var(--error); border: 1px solid var(--error); border-radius: 8px; padding: 0.8rem 1rem 0.8rem 2rem; }
+
+table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; }
+th, td { padding: 0.7rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: var(--bg); color: var(--muted); font-size: 0.85rem; text-transform: uppercase; }
+td.num, th.num { text-align: right; }
+tfoot td { font-weight: 700; font-size: 1.1rem; }
+
+.badge { display: inline-block; border-radius: 999px; padding: 0.1rem 0.7rem; font-size: 0.8rem; background: var(--accent); color: #fff; }
+
+.site-footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: 0.85rem; }
